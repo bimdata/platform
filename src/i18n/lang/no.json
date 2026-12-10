@@ -379,7 +379,9 @@
   "FolderSelector": {
     "selectedFolder": "Valgt mappe",
     "moveHere": "Flytt hit",
-    "uploadHere": "Last opp her"
+    "uploadHere": "Last opp her",
+    "uploadHint": "Velg målmappen før du legger til filene dine. Ellers blir de lastet opp til prosjektets rotmappe.",
+    "uploadHintNoRootPermission": "Velg en mappe der du har skrivetilgang før du legger til filene dine."
   },
   "GroupCardActionMenu": {
     "changeColorButtonText": "Endre farge"
