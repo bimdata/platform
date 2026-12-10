@@ -232,7 +232,7 @@ export default {
     const { openModal } = useAppModal();
     const { pushNotification } = useAppNotification();
     const { openSidePanel, closeSidePanel } = useAppSidePanel();
-    const { isUserOrga, isProjectGuest, isProjectAdmin, hasAdminPerm } = useUser();
+    const { isUserOrga, isProjectGuest, isProjectAdmin } = useUser();
     const { projectGroups } = useGroups();
     const { gedTargetFolder } = useSession();
 
@@ -255,9 +255,7 @@ export default {
     const uploadTargetFolder = ref(null);
 
     const hasFolders = () =>
-      fileStructureHandler
-        .children(projectFileStructure.value)
-        .some((child) => isFolder(child) && hasAdminPerm(currentProject.value, child));
+      fileStructureHandler.children(projectFileStructure.value).some(isFolder);
 
     const openFolderSelector = async () => {
       if (!projectFileStructure.value?.id) {

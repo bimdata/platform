@@ -176,7 +176,7 @@ export default {
   ],
   setup(props, { emit }) {
     const router = useRouter();
-    const { isProjectGuest, hasAdminPerm } = useUser();
+    const { isProjectGuest } = useUser();
     const { createModel, updateModels } = useModels();
     const {
       fileStructureHandler: handler,
@@ -257,10 +257,7 @@ export default {
       openInViewer(router, props.project, models, WINDOWS.IFC3D);
     };
 
-    const hasFolders = () =>
-      handler
-        .children(projectFileStructure.value)
-        .some((child) => isFolder(child) && hasAdminPerm(props.project, child));
+    const hasFolders = () => handler.children(projectFileStructure.value).some(isFolder);
 
     const openFolderSelector = async () => {
       if (!projectFileStructure.value?.id) {

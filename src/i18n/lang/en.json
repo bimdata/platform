@@ -383,7 +383,9 @@
   "FolderSelector": {
     "selectedFolder": "Selected folder",
     "moveHere": "Move here",
-    "uploadHere": "Upload here"
+    "uploadHere": "Upload here",
+    "uploadHint": "Select the destination folder before adding your files. Otherwise, they will be uploaded to the project root.",
+    "uploadHintNoRootPermission": "Select a folder in which you have write permission before adding your files."
   },
   "GroupCardActionMenu": {
     "changeColorButtonText": "Change color"

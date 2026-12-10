@@ -15,7 +15,8 @@
       </BIMDataButton>
 
       <div class="flex items-center">
-        <BIMDataIconFolder size="xs" margin="0 6px 0 0" />
+        <BIMDataIconProject v-if="isRoot" size="xs" margin="0 6px 0 0" />
+        <BIMDataIconFolder v-else size="xs" margin="0 6px 0 0" />
         <BIMDataTextbox
           class="folder-selector__head__name"
           maxWidth="180px"
@@ -26,6 +27,13 @@
         <BIMDataIconClose size="xxs" />
       </BIMDataButton>
     </div>
+    <div v-if="context === 'upload'" class="folder-selector__hint">
+      {{
+        isSelectable(fileStructure)
+          ? $t("FolderSelector.uploadHint")
+          : $t("FolderSelector.uploadHintNoRootPermission")
+      }}
+    </div>
     <div class="folder-selector__body">
       <div
         class="folder-selector__body__item"
@@ -34,12 +42,14 @@
         :class="{
           folder: isFolder(file),
           selected: selectedFolder && selectedFolder.id === file.id,
+          'read-only': isFolder(file) && !isSelectable(file),
         }"
         @click="selectFolder(file)"
         @dblclick="enterFolder(file)"
       >
-        <span class="folder-selector__body__item__icon">
-          <BIMDataIconFolder v-if="isFolder(file)" size="xs" />
+        <span class="folder-selector__body__item__icon flex">
+          <BIMDataIconReadonlyFolder v-if="isFolder(file) && !isSelectable(file)" size="xs" />
+          <BIMDataIconFolder v-else-if="isFolder(file)" size="xs" />
           <BIMDataFileIcon v-else :fileName="file.file_name" :size="13" />
         </span>
         <BIMDataTextbox
@@ -47,7 +57,12 @@
           :text="file.name"
           :tooltip="false"
         />
-        <BIMDataIconChevron v-if="isFolder(file)" size="xxs" @click.stop="enterFolder(file)" />
+        <BIMDataIconChevron
+          v-if="isFolder(file)"
+          size="xxs"
+          @click.stop="enterFolder(file)"
+          class="btn"
+        />
       </div>
       <div v-show="displayedFiles.length === 0" class="folder-selector__body__placeholder">
         <BIMDataIconFolderOpen
@@ -75,7 +90,7 @@
         fill
         radius
         @click="submit"
-        :disabled="isAllowedToMoveFile"
+        :disabled="isSubmitDisabled"
       >
         {{
           context === "upload"
@@ -128,12 +143,21 @@ export default {
     const currentFolder = ref(null);
     const selectedFolder = ref(null);
 
+    const isUpload = computed(() => props.context === "upload");
+
+    const isRoot = computed(() => currentFolder.value?.id === props.fileStructure.id);
+
+    // In upload context, all folders are displayed so that the user can navigate
+    // to a writable one, but only writable folders can be selected.
+    const isSelectable = (folder) => !isUpload.value || hasAdminPerm(props.project, folder);
+
     const displayedFiles = computed(() =>
       handler
         .children(currentFolder.value)
         .filter(
           (child) =>
-            !props.files.some((f) => child.id === f.id) && hasAdminPerm(props.project, child),
+            !props.files.some((f) => child.id === f.id) &&
+            ((isUpload.value && isFolder(child)) || hasAdminPerm(props.project, child)),
         )
         .sort((a, b) => {
           if (isFolder(a) && !isFolder(b)) return -1;
@@ -147,6 +171,10 @@ export default {
       const activeFolder = (selectedFolder.value || currentFolder.value).id;
       return props.files.some((f) => activeFolder === f.parent_id);
     });
+
+    const isSubmitDisabled = computed(
+      () => isAllowedToMoveFile.value || !isSelectable(selectedFolder.value || currentFolder.value),
+    );
 
     const set = () => {
       currentFolder.value = props.initialFolder;
@@ -181,7 +209,7 @@ export default {
     };
 
     const selectFolder = (folder) => {
-      if (!isFolder(folder)) return;
+      if (!isFolder(folder) || !isSelectable(folder)) return;
 
       if (selectedFolder.value && selectedFolder.value.id === folder.id) {
         selectedFolder.value = null;
@@ -208,8 +236,10 @@ export default {
       exitFolder,
       selectFolder,
       submit,
-      isAllowedToMoveFile,
       isFolder,
+      isRoot,
+      isSelectable,
+      isSubmitDisabled,
     };
   },
 };
