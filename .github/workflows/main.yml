@@ -75,7 +75,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           check-latest: true
           cache: npm
       - name: Run unit tests
@@ -117,7 +117,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           check-latest: true
           cache: npm
       - run: npm install -g npm@latest

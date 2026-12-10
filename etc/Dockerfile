@@ -1,4 +1,4 @@
-FROM node:24 AS node
+FROM node:26 AS node
 
 WORKDIR /opt
 
