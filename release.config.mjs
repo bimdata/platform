@@ -2,7 +2,7 @@
  * @type {import('semantic-release').GlobalConfig}
  */
 export default {
-  preset: "eslint",
+  preset: "conventionalcommits",
   plugins: [
     [
       "@semantic-release/commit-analyzer",
@@ -18,7 +18,19 @@ export default {
         },
       },
     ],
-    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/release-notes-generator",
+      {
+        presetConfig: {
+          types: [
+            { type: "major", section: "MAJOR" },
+            { type: "minor", section: "MINOR" },
+            { type: "patch", section: "PATCH" },
+            { type: "chore", section: "chore" },
+          ],
+        },
+      },
+    ],
     "@semantic-release/changelog",
     "@semantic-release/npm",
     "@semantic-release/github",
