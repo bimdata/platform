@@ -32,6 +32,13 @@
     }
   }
 
+  &__hint {
+    padding: calc(var(--spacing-unit) / 2) var(--spacing-unit);
+    font-size: 0.8rem;
+    line-height: 1rem;
+    color: var(--color-granite-light);
+  }
+
   &__body {
     flex-grow: 1;
     overflow-y: auto;
@@ -54,6 +61,14 @@
       &:not(.folder) {
         opacity: 60%;
         cursor: initial;
+      }
+
+      &.read-only {
+        color: var(--color-granite-light);
+        cursor: initial;
+        .btn {
+          cursor: pointer;
+        }
       }
 
       &__icon {

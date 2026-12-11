@@ -467,7 +467,9 @@
   "FolderSelector": {
     "selectedFolder": "Dossier sélectionné",
     "moveHere": "Déplacer ici",
-    "uploadHere": "Télécharger ici"
+    "uploadHere": "Ajouter dans ce dossier",
+    "uploadHint": "Choisissez le dossier de destination avant d'ajouter vos fichiers. Sinon, ils seront déposés à la racine du projet.",
+    "uploadHintNoRootPermission": "Choisissez un dossier dans lequel vous avez les droits d'écriture avant d'ajouter vos fichiers."
   },
   "GroupCardActionMenu": {
     "changeColorButtonText": "Modifier la couleur"
