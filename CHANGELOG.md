@@ -1,3 +1,38 @@
+## [1.8.1](https://github.com/bimdata/platform/compare/v1.8.0...v1.8.1) (2026-12-11)
+
+### PATCH
+
+* feat: i18n check CI + add missings translations ([#747](https://github.com/bimdata/platform/issues/747)) ([9f9b40d](https://github.com/bimdata/platform/commit/9f9b40d654c03a30a7c302159e09d66882150337))
+* fix(naming constraint): safe clear cache after delete naming constraint ([#748](https://github.com/bimdata/platform/issues/748)) ([bb5049c](https://github.com/bimdata/platform/commit/bb5049c58dd42e22b4616a7e68e44e2d2d01a80d))
+
+### chore
+
+* bump @bimdata/viewer@2.20.2-beta.10 from Github Actions [skip e2e] ([6392d8e](https://github.com/bimdata/platform/commit/6392d8e70816d3ad2294fd3fadae1b1c74631c76))
+* bump @bimdata/viewer@2.20.2-beta.8 from Github Actions [skip e2e] ([1bdaf31](https://github.com/bimdata/platform/commit/1bdaf31c960b7720793c4c418da387ca4defcec7))
+* bump @bimdata/viewer@2.20.2-beta.9 from Github Actions [skip e2e] ([0841268](https://github.com/bimdata/platform/commit/0841268d6d3d369c4dd4ccf94c6e68b522338d2a))
+* bump @bimdata/viewer@2.21.0 from Github Actions [skip e2e] ([3cf7d8f](https://github.com/bimdata/platform/commit/3cf7d8fbaf4f45feaa2d44bde86af92b3dae9f0a))
+* bump @bimdata/viewer@2.21.0-beta.1 from Github Actions [skip e2e] ([8324c08](https://github.com/bimdata/platform/commit/8324c0876382e1b1213373cc76200b4a745e0e03))
+* bump @bimdata/viewer@2.21.0-beta.10 from Github Actions [skip e2e] ([5155946](https://github.com/bimdata/platform/commit/5155946af237cd21d322610ac54a933ebab7474f))
+* bump @bimdata/viewer@2.21.0-beta.11 from Github Actions [skip e2e] ([d140d6a](https://github.com/bimdata/platform/commit/d140d6a63944853669893226d4fc8435bf7e7ab9))
+* bump @bimdata/viewer@2.21.0-beta.2 from Github Actions [skip e2e] ([b4f11a6](https://github.com/bimdata/platform/commit/b4f11a6415490a527ce8e34e73ceaaedf8d324f4))
+* bump @bimdata/viewer@2.21.0-beta.3 from Github Actions [skip e2e] ([c0165b6](https://github.com/bimdata/platform/commit/c0165b6334f145463b796883f683e11594890187))
+* bump @bimdata/viewer@2.21.0-beta.5 from Github Actions [skip e2e] ([49835be](https://github.com/bimdata/platform/commit/49835be54b4e782238a85fe3b86bbb4885cd6b03))
+* bump @bimdata/viewer@2.21.0-beta.6 from Github Actions [skip e2e] ([ba7f2d3](https://github.com/bimdata/platform/commit/ba7f2d3deb89d8266c01281bd9dfeff6a3ab4511))
+* bump @bimdata/viewer@2.21.0-beta.8 from Github Actions [skip e2e] ([c0417c2](https://github.com/bimdata/platform/commit/c0417c207fd02f9c9e7c7a74feed6ae6897b657e))
+* bump @bimdata/viewer@2.21.0-beta.9 from Github Actions [skip e2e] ([2be57cc](https://github.com/bimdata/platform/commit/2be57ccb29ec003a55390959efb2f2e94403fc58))
+* bump @bimdata/viewer@2.21.1-beta.1 from Github Actions [skip e2e] ([0defc88](https://github.com/bimdata/platform/commit/0defc8886dc07e495f20b5c5efe6e6368ab38a48))
+* bump @bimdata/viewer@2.21.1-beta.2 from Github Actions [skip e2e] ([08596f5](https://github.com/bimdata/platform/commit/08596f55f2675ed77bd0452975e2df491f7ef6e9))
+* bump @bimdata/viewer@2.21.1-beta.3 from Github Actions [skip e2e] ([b4b218a](https://github.com/bimdata/platform/commit/b4b218a9dc2654252ad04746b0c7b29573979ee4))
+* bump @bimdata/viewer@2.21.1-beta.4 from Github Actions [skip e2e] ([16614bb](https://github.com/bimdata/platform/commit/16614bbce35e32c81f7b9e7f0c0dad93ed818fe6))
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 ([#758](https://github.com/bimdata/platform/issues/758)) ([0b414d0](https://github.com/bimdata/platform/commit/0b414d0c1893f63af10a535146a300e30aa655b1))
+* **deps-dev:** bump semantic-release ([#753](https://github.com/bimdata/platform/issues/753)) ([595d3c5](https://github.com/bimdata/platform/commit/595d3c57da45bda84437964e8d5f01c7e2f730dd))
+* **deps-dev:** bump vite from 8.3.2 to 8.3.5 ([#744](https://github.com/bimdata/platform/issues/744)) ([541c482](https://github.com/bimdata/platform/commit/541c482f71f92fad79a00fc7b4b5deff601551c5))
+* **deps:** bump the minor-updates group across 1 directory with 8 updates ([#750](https://github.com/bimdata/platform/issues/750)) ([c1d112c](https://github.com/bimdata/platform/commit/c1d112cf654828ff6c6ead4e605af6297a1dc8f3))
+* **deps:** bump the minor-updates group across 1 directory with 9 updates ([#757](https://github.com/bimdata/platform/issues/757)) ([38a7d30](https://github.com/bimdata/platform/commit/38a7d307cbacb7fbb5cd05d0bf37ac15deeb1e40))
+* **deps:** bump the minor-updates group with 9 updates ([#751](https://github.com/bimdata/platform/issues/751)) ([a65feb9](https://github.com/bimdata/platform/commit/a65feb971951828b31682a3f3c846f77feaa2689))
+* **deps:** bump undici ([#745](https://github.com/bimdata/platform/issues/745)) ([44848b0](https://github.com/bimdata/platform/commit/44848b0d07d7b16cc904b0cf54ea0f9ac0a35b37))
+* switch from eslint to conventionalcommits ([#761](https://github.com/bimdata/platform/issues/761)) ([522202e](https://github.com/bimdata/platform/commit/522202eaad594282fb768774af22874fac98c7be))
+
 # [1.8.0](https://github.com/bimdata/platform/compare/v1.7.2...v1.8.0) (2026-11-03)
 
 
