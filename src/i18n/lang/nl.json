@@ -379,7 +379,9 @@
   "FolderSelector": {
     "selectedFolder": "Geselecteerde map",
     "moveHere": "Hierheen verplaatsen",
-    "uploadHere": "Hier uploaden"
+    "uploadHere": "Hier uploaden",
+    "uploadHint": "Kies de doelmap voordat u uw bestanden toevoegt. Anders worden ze in de hoofdmap van het project geplaatst.",
+    "uploadHintNoRootPermission": "Kies een map waarin u schrijfrechten hebt voordat u uw bestanden toevoegt."
   },
   "GroupCardActionMenu": {
     "changeColorButtonText": "Kleur veranderen"

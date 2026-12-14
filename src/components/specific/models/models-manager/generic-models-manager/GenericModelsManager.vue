@@ -130,6 +130,7 @@ import { useModels } from "../../../../../state/models.js";
 import { useUser } from "../../../../../state/user.js";
 import { wait } from "../../../../../utils/async.js";
 import { isModel, openInViewer } from "../../../../../utils/models.js";
+import { isFolder } from "../../../../../utils/file-structure.js";
 import { fileUploadInput } from "../../../../../utils/upload.js";
 
 // Components
@@ -256,12 +257,18 @@ export default {
       openInViewer(router, props.project, models, WINDOWS.IFC3D);
     };
 
+    const hasFolders = () => handler.children(projectFileStructure.value).some(isFolder);
+
     const openFolderSelector = async () => {
       if (!projectFileStructure.value?.id) {
         await loadProjectFileStructure(props.project);
       }
 
-      showFolderSelector.value = true;
+      if (hasFolders()) {
+        showFolderSelector.value = true;
+      } else {
+        onFolderSelected(projectFileStructure.value);
+      }
     };
 
     const uploadModels = () => openFolderSelector();

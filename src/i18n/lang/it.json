@@ -383,7 +383,9 @@
   "FolderSelector": {
     "selectedFolder": "Cartella selezionata",
     "moveHere": "Sposta qui",
-    "uploadHere": "Carica qui"
+    "uploadHere": "Carica qui",
+    "uploadHint": "Seleziona la cartella di destinazione prima di aggiungere i tuoi file. Altrimenti, verranno caricati nella radice del progetto.",
+    "uploadHintNoRootPermission": "Seleziona una cartella in cui hai i permessi di scrittura prima di aggiungere i tuoi file."
   },
   "GroupCardActionMenu": {
     "changeColorButtonText": "Cambia colore"

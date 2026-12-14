@@ -383,7 +383,9 @@
   "FolderSelector": {
     "selectedFolder": "Ausgewählter Ordner",
     "moveHere": "Hierher verschieben",
-    "uploadHere": "Hierher hochladen"
+    "uploadHere": "Hierher hochladen",
+    "uploadHint": "Wählen Sie den Zielordner aus, bevor Sie Ihre Dateien hinzufügen. Andernfalls werden sie im Stammverzeichnis des Projekts abgelegt.",
+    "uploadHintNoRootPermission": "Wählen Sie einen Ordner aus, in dem Sie Schreibrechte haben, bevor Sie Ihre Dateien hinzufügen."
   },
   "GroupCardActionMenu": {
     "changeColorButtonText": "Farbe ändern"
