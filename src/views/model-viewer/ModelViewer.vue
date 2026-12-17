@@ -72,11 +72,22 @@ export default {
     // and merges it into initial config
     const spacePluginsConfig = currentSpace.value.features
       .filter(feature => feature.name.startsWith("viewer-bimdata-plugin-"))
-      .map(feature => feature.name.split("viewer-bimdata-plugin-")[1])
-      .map(config => config.split(":"))
+      .map(feature => feature.name.slice("viewer-bimdata-plugin-".length))
+      .map(config => {
+        // Split on the first ":" only, so JSON values containing ":" are kept whole
+        const index = config.indexOf(":");
+        return index === -1
+          ? [config, "true"]
+          : [config.slice(0, index), config.slice(index + 1)];
+      })
       .reduce((config, [featurePath, state]) => {
         const path = featurePath.split(".");
-        set(config, path, state === "true");
+        try {
+          const jsonState = JSON.parse(state);
+          set(config, path, jsonState);
+        } catch (error) {
+          console.error(`Error while parsing JSON state for feature ${featurePath}: `, error);
+        }
         return config;
       }, {});
 
