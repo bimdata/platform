@@ -72,7 +72,7 @@ export default {
     // and merges it into initial config
     const spacePluginsConfig = currentSpace.value.features
       .filter(feature => feature.name.startsWith("viewer-bimdata-plugin-"))
-      .map(feature => feature.name.split("viewer-bimdata-plugin-")[1])
+      .map(feature => feature.name.slice("viewer-bimdata-plugin-".length))
       .map(config => {
         // Split on the first ":" only, so JSON values containing ":" are kept whole
         const index = config.indexOf(":");
